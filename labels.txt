@@ -1,0 +1,6 @@
+Chair
+Motorcycle
+People
+Table
+Vehicle
+door
