@@ -1,8 +1,7 @@
 # BTO — Smart Assistive Navigation Cane
 
-An assistive smart navigation system for visually impaired users, developed in **Flutter** and **Arduino** as part of the Robotics course term project at **Kayseri Üniversitesi** (Computer Engineering Department).
-
-The system combines real-time ultrasonic distance measurement over Bluetooth (`HC-06`) with on-device object detection (`YOLOv8` / `TFLite`), directional text-to-speech (`TTS`) voice guidance, haptic feedback, and physical phone volume-button controls.
+An assistive smart navigation system for visually impaired users, developed in **Flutter** and **Arduino**
+The system combines real-time ultrasonic distance measurement over Bluetooth (`HC-04`) with on-device object detection (`YOLOv8` / `TFLite`), directional text-to-speech (`TTS`) voice guidance, haptic feedback, and physical phone volume-button controls.
 
 ---
 
@@ -13,7 +12,7 @@ The system combines real-time ultrasonic distance measurement over Bluetooth (`H
   - Uses high-resolution JPEG capture with automatic upright orientation baking (`img.bakeOrientation`).
   - Automatically enables the camera torch in low-light environments (`meanLuma < 35`).
   - Estimates horizontal direction (`on your left`, `directly ahead`, `on your right`) from bounding-box centers.
-- **Ultrasonic Distance Sensing (Bluetooth `HC-06` / `HC-05`)**: Continuously reads `DIST:<cm>` serial packets from an Arduino `HC-SR04` sensor, auto-reconnects if dropped, and triggers haptic vibration + urgent voice warnings when an obstacle is within `70 cm`.
+- **Ultrasonic Distance Sensing (Bluetooth `HC-04` / `HC-05`)**: Continuously reads `DIST:<cm>` serial packets from an Arduino `HC-SR04` sensor, auto-reconnects if dropped, and triggers haptic vibration + urgent voice warnings when an obstacle is within `70 cm`.
 - **Approach & System Watchdog (`NavigationWatchdog`)**: Tracks a sliding window of distance readings to detect rapidly approaching objects and monitors phone battery level (`< 15%` low-battery voice alert).
 - **Hands-Free Physical Button Controls (`VoiceAndButtonService`)**: Intercepts Android hardware volume keys via a Kotlin `MethodChannel` (`bto/hardware_buttons`):
   - **Volume Up (single press):** Trigger camera scene scan.
